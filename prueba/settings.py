@@ -25,8 +25,21 @@ SECRET_KEY = 'django-insecure-1b12r%lhy1_2l9fi47=3*vfzja62c%k_3$92j_ra=ss&%y$7h8
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 
-ALLOWED_HOSTS = []
+if DEBUG:
+    ALLOWED_HOSTS = ['*']
+else:
+    ALLOWED_HOSTS = [
+        'localhost',
+        '127.0.0.1',
+        # Agrega aquí tu dominio de Render
+        'backend-prueba-1-eln5.onrender.com',
+    ]
+    
+    # Si existe el hostname de Render, agregarlo
+    if RENDER_EXTERNAL_HOSTNAME:
+        ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 
 # Application definition
@@ -131,3 +144,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 CSRF_TRUSTED_ORIGINS = ['https://*.render.com', 'https://*.vercel.app']
+
+
+# Configuración CSRF para Render
+CSRF_TRUSTED_ORIGINS = [
+    'https://backend-prueba-1-eln5.onrender.com',
+    'https://*.render.com',
+    'http://localhost:3866',
+    'https://tu-frontend.vercel.app'
+]
